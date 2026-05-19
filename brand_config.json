@@ -1,0 +1,10 @@
+{
+  "company_name": "Pump It Up",
+  "logo_path": "assets/logo.png",
+  "primary_color": "#1A237E",
+  "secondary_color": "#E8EAF6",
+  "accent_color": "#F50057",
+  "text_color": "#212121",
+  "heading_font": "Montserrat",
+  "body_font": "Open Sans"
+}

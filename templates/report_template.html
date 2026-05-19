@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ brand.company_name }} — Competitive Intelligence Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family={{ brand.heading_font | replace(' ', '+') }}:wght@400;600;700&family={{ brand.body_font | replace(' ', '+') }}:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:   {{ brand.primary_color }};
+    --secondary: {{ brand.secondary_color }};
+    --accent:    {{ brand.accent_color }};
+    --text:      {{ brand.text_color }};
+    --heading-font: '{{ brand.heading_font }}', sans-serif;
+    --body-font:    '{{ brand.body_font }}', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--body-font);
+    color: var(--text);
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* ── COVER PAGE ─────────────────────────────────── */
+  .cover {
+    page-break-after: always;
+    background: var(--secondary);
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px;
+  }
+
+  .cover .logo {
+    max-width: 200px;
+    max-height: 120px;
+    margin-bottom: 40px;
+  }
+
+  .cover .logo-placeholder {
+    width: 160px;
+    height: 60px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 40px;
+  }
+
+  .cover .logo-placeholder span {
+    color: white;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 14pt;
+  }
+
+  .cover .report-label {
+    font-family: var(--heading-font);
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--primary);
+    opacity: 0.7;
+    margin-bottom: 16px;
+  }
+
+  .cover h1 {
+    font-size: 28pt;
+    color: var(--primary);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .cover .cover-sub {
+    font-size: 13pt;
+    color: var(--primary);
+    opacity: 0.75;
+    margin-bottom: 40px;
+  }
+
+  .cover .cover-date {
+    font-family: var(--heading-font);
+    font-size: 10pt;
+    color: var(--primary);
+    opacity: 0.55;
+    border-top: 1px solid var(--primary);
+    padding-top: 16px;
+    margin-top: 8px;
+    width: 100%;
+    opacity: 0.5;
+  }
+
+  /* ── PAGE SECTIONS ──────────────────────────────── */
+  .section {
+    page-break-before: always;
+    padding: 50px 60px;
+  }
+
+  .section:first-of-type {
+    page-break-before: avoid;
+  }
+
+  .section-header {
+    border-left: 5px solid var(--accent);
+    padding-left: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-header h2 {
+    font-size: 18pt;
+    margin-bottom: 4px;
+  }
+
+  .section-header .section-subtitle {
+    font-size: 10pt;
+    color: var(--primary);
+    opacity: 0.6;
+    font-family: var(--heading-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── EXECUTIVE SUMMARY ──────────────────────────── */
+  .exec-summary p {
+    font-size: 12pt;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  /* ── TABLE ──────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 10.5pt;
+  }
+
+  thead tr {
+    background: var(--primary);
+    color: white;
+  }
+
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: var(--heading-font);
+    font-weight: 600;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tbody tr:nth-child(even) { background: var(--secondary); }
+  tbody tr:nth-child(odd)  { background: #fff; }
+
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+
+  /* ── COMPETITOR CARDS ───────────────────────────── */
+  .competitor-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+
+  .competitor-card-header {
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .competitor-card-header h3 {
+    color: white;
+    font-size: 13pt;
+    margin: 0;
+  }
+
+  .competitor-card-header .positioning-tag {
+    font-size: 9pt;
+    opacity: 0.8;
+    font-style: italic;
+    max-width: 55%;
+    text-align: right;
+  }
+
+  .competitor-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .strengths, .weaknesses {
+    padding: 16px 20px;
+  }
+
+  .strengths { border-right: 1px solid #e0e0e0; }
+
+  .strengths h4 { color: #2e7d32; margin-bottom: 10px; font-size: 10.5pt; }
+  .weaknesses h4 { color: #c62828; margin-bottom: 10px; font-size: 10.5pt; }
+
+  .strengths ul, .weaknesses ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .strengths li::before { content: "✓ "; color: #2e7d32; font-weight: bold; }
+  .weaknesses li::before { content: "✗ "; color: #c62828; font-weight: bold; }
+
+  .strengths li, .weaknesses li {
+    margin-bottom: 6px;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  /* ── PATTERNS LIST ──────────────────────────────── */
+  .patterns-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .patterns-list li {
+    background: var(--secondary);
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 0 4px 4px 0;
+    font-size: 10.5pt;
+  }
+
+  /* ── OPPORTUNITY CARDS ──────────────────────────── */
+  .opportunity-card {
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+    background: #fff;
+  }
+
+  .opportunity-card h4 {
+    color: var(--accent);
+    font-size: 11.5pt;
+    margin-bottom: 6px;
+  }
+
+  .opportunity-card p {
+    font-size: 10.5pt;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  /* ── RECOMMENDATIONS ────────────────────────────── */
+  .recommendation {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 22px;
+    page-break-inside: avoid;
+  }
+
+  .rec-rank {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 14pt;
+  }
+
+  .rec-body h4 {
+    font-size: 11.5pt;
+    margin-bottom: 5px;
+    color: var(--primary);
+  }
+
+  .rec-body p {
+    font-size: 10pt;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ── SOURCES ────────────────────────────────────── */
+  .sources-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .sources-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 9.5pt;
+    color: #555;
+    word-break: break-all;
+  }
+
+  .sources-list li:before {
+    content: "→ ";
+    color: var(--primary);
+    font-weight: bold;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  @page {
+    margin: 0;
+    @bottom-center {
+      content: "{{ brand.company_name }} — Confidential — " counter(page);
+      font-family: sans-serif;
+      font-size: 8pt;
+      color: #aaa;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER PAGE ══════════════════════════════════════════ -->
+<div class="cover">
+  {% if logo_exists %}
+  <img class="logo" src="{{ logo_data_uri }}" alt="{{ brand.company_name }} logo">
+  {% else %}
+  <div class="logo-placeholder"><span>{{ brand.company_name[:2].upper() }}</span></div>
+  {% endif %}
+
+  <div class="report-label">Competitive Intelligence</div>
+  <h1>Market Analysis Report</h1>
+  <div class="cover-sub">{{ data.business_name }}</div>
+  <div class="cover-date">Generated {{ data.analysis_date }} by Kaushik Attuluri</div>
+</div>
+
+<!-- ══ EXECUTIVE SUMMARY ═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-subtitle">Overview</div>
+    <h2>Executive Summary</h2>
+  </div>
+  <div class="exec-summary">
+    <p>{{ data.executive_summary }}</p>
+  </div>
+</div>
+
+<!-- ══ COMPETITIVE LANDSCAPE TABLE ════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-subtitle">Market Map</div>
+    <h2>Competitive Landscape</h2>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Competitor</th>
+        <th>Market Positioning</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in data.competitors %}
+      <tr>
+        <td><strong>{{ c.name }}</strong></td>
+        <td>{{ c.positioning }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ COMPETITOR DEEP DIVES ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-subtitle">Detailed Analysis</div>
+    <h2>Competitor Deep Dives</h2>
+  </div>
+
+  {% for c in data.competitors %}
+  <div class="competitor-card">
+    <div class="competitor-card-header">
+      <h3>{{ c.name }}</h3>
+      <div class="positioning-tag">{{ c.positioning }}</div>
+    </div>
+    <div class="competitor-card-body">
+      <div class="strengths">
+        <h4>Strengths</h4>
+        <ul>
+          {% for s in c.strengths %}
+          <li>{{ s }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="weaknesses">
+        <h4>Weaknesses</h4>
+        <ul>
+          {% for w in c.weaknesses %}
+          <li>{{ w }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ══ MARKET PATTERNS ═════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-subtitle">Industry Norms</div>
+    <h2>Market Patterns</h2>
+  </div>
+  <p style="margin-bottom: 18px; font-size: 10.5pt; color: #555;">
+    These are capabilities the entire market has converged on — table stakes you must match to be competitive.
+  </p>
+  <ul class="patterns-list">
+    {% for p in data.market_patterns %}
+    <li>{{ p }}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<!-- ══ GAPS & OPPORTUNITIES ════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-subtitle">Your Advantage</div>
+    <h2>Gaps &amp; Opportunities</h2>
+  </div>
+  <p style="margin-bottom: 20px; font-size: 10.5pt; color: #555;">
+    Areas where the market is underserving customers — potential differentiation points for {{ data.business_name }}.
+  </p>
+  {% for opp in data.gaps_and_opportunities %}
+  <div class="opportunity-card">
+    <h4>Opportunity</h4>
+    <p>{{ opp }}</p>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ══ PRIORITY RECOMMENDATIONS ═══════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-subtitle">Action Plan</div>
+    <h2>Priority Recommendations</h2>
+  </div>
+  <p style="margin-bottom: 24px; font-size: 10.5pt; color: #555;">
+    Ranked by potential impact. Focus on #1 before moving to the next.
+  </p>
+  {% for rec in data.priority_recommendations %}
+  <div class="recommendation">
+    <div class="rec-rank">{{ rec.rank }}</div>
+    <div class="rec-body">
+      <h4>{{ rec.recommendation }}</h4>
+      <p>{{ rec.rationale }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ══ SOURCES ══════════════════════════════════════════════ -->
+{% if data.sources %}
+<div class="section">
+  <div class="section-header">
+    <div class="section-subtitle">Appendix</div>
+    <h2>Research Sources</h2>
+  </div>
+  <ul class="sources-list">
+    {% for url in data.sources %}
+    <li>{{ url }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+</body>
+</html>
